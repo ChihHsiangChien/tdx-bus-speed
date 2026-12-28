@@ -15,6 +15,7 @@ OUTPUT_DIR = BASE_DIR / "output"
 DOCS_DIR = BASE_DIR / "docs"
 
 COPY_FILES = [
+    "speed_by_route_class.png",
     "speed_distribution.png",
     "speed_hourly_trend.png",
     "stopped_ratio.png",
@@ -27,6 +28,8 @@ COPY_FILES = [
     "speed_map.html",
     "speed_report.md",
     "summary_by_city.csv",
+    "summary_by_city_and_class.csv",
+    "route_class_map.csv",
     "summary_by_hour.csv",
     "top_routes.csv",
     "route_quadrant.csv",
@@ -39,6 +42,7 @@ COPY_FILES = [
 ]
 
 CHART_CARDS = [
+    ("speed_by_route_class.png", "一般平面 vs 快速／通勤／高速傾向 速度對照", "依路線名稱、高速紀錄（≥60 km/h）與站距（≥900m）自動拆層，避免高速路線拉高平面公車指標。"),
     ("speed_distribution.png", "三縣市移動速度分布（P50 / P90 / P95）", "比較臺北市、新竹市、新竹縣有效移動樣本（3–110 km/h）的速度分布與分位數。"),
     ("speed_hourly_trend.png", "24 小時尖離峰速度趨勢", "觀察全天 00–23 時均速與 P90 變化，黃色底色標示早晚尖峰時段（07–09、17–19）。"),
     ("stopped_ratio.png", "紅燈停等體質（走停比）", "區分「真的在塞車龜速」與「停等紅燈／進站時間比例過高（< 3 km/h）」。"),
@@ -134,6 +138,8 @@ def build_pages() -> None:
 
     csv_links = [
         ("summary_by_city.csv", "三縣市總表"),
+        ("summary_by_city_and_class.csv", "平面 vs 快速分層"),
+        ("route_class_map.csv", "路線自動分類清單"),
         ("summary_by_hour.csv", "24 小時趨勢"),
         ("top_routes.csv", "最速路線 Top 10"),
         ("route_quadrant.csv", "四象限穩定度"),

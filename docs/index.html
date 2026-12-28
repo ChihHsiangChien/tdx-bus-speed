@@ -152,17 +152,17 @@
   <header>
     <div class="container">
       <h1>TDX 公車車速比較儀表板</h1>
-      <p>臺北市・新竹市・新竹縣｜不對稱排程取樣 + 站距 / 降雨 / 連發 / 熱區綜合分析｜更新時間：2026-12-28 18:45:29 (UTC+8)</p>
+      <p>臺北市・新竹市・新竹縣｜不對稱排程取樣 + 站距 / 降雨 / 連發 / 熱區綜合分析｜更新時間：2026-12-28 18:54:52 (UTC+8)</p>
     </div>
   </header>
 
   <main class="container">
     <section class="kpi-grid">
-      <div class='kpi-card'><div class='kpi-label'>累計去重營運筆數</div><div class='kpi-value'>3,768</div><div class='kpi-sub'>僅納入 duty_status == 1</div></div>
-<div class='kpi-card'><div class='kpi-label'>有效移動樣本數</div><div class='kpi-value'>1,995</div><div class='kpi-sub'>3–110 km/h</div></div>
+      <div class='kpi-card'><div class='kpi-label'>累計去重營運筆數</div><div class='kpi-value'>3,796</div><div class='kpi-sub'>僅納入 duty_status == 1</div></div>
+<div class='kpi-card'><div class='kpi-label'>有效移動樣本數</div><div class='kpi-value'>2,008</div><div class='kpi-sub'>3–110 km/h</div></div>
 <div class='kpi-card'><div class='kpi-label'>臺北市 均速</div><div class='kpi-value'>22.25 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 39.0 · 停等 47.0%</div></div>
-<div class='kpi-card'><div class='kpi-label'>新竹市 均速</div><div class='kpi-value'>25.7 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 43.7 · 停等 54.5%</div></div>
-<div class='kpi-card'><div class='kpi-label'>新竹縣 均速</div><div class='kpi-value'>16.0 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 28.7 · 停等 50.0%</div></div>
+<div class='kpi-card'><div class='kpi-label'>新竹市 均速</div><div class='kpi-value'>29.6 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 50.5 · 停等 52.4%</div></div>
+<div class='kpi-card'><div class='kpi-label'>新竹縣 均速</div><div class='kpi-value'>14.86 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 27.8 · 停等 56.2%</div></div>
     </section>
 
     <section>
@@ -185,8 +185,8 @@
           </thead>
           <tbody>
             <tr><td><strong>臺北市</strong></td><td>3,738</td><td>1,981</td><td>47.0%</td><td>22.25 km/h</td><td>22.0</td><td>39.0</td><td>42.0</td><td>17.0</td><td>86.0</td></tr>
-<tr><td><strong>新竹市</strong></td><td>22</td><td>10</td><td>54.5%</td><td>25.7 km/h</td><td>25.5</td><td>43.7</td><td>51.35</td><td>18.2</td><td>59.0</td></tr>
-<tr><td><strong>新竹縣</strong></td><td>8</td><td>4</td><td>50.0%</td><td>16.0 km/h</td><td>12.5</td><td>28.7</td><td>31.85</td><td>16.2</td><td>35.0</td></tr>
+<tr><td><strong>新竹市</strong></td><td>42</td><td>20</td><td>52.4%</td><td>29.6 km/h</td><td>29.5</td><td>50.5</td><td>55.2</td><td>21.0</td><td>59.0</td></tr>
+<tr><td><strong>新竹縣</strong></td><td>16</td><td>7</td><td>56.2%</td><td>14.86 km/h</td><td>12.0</td><td>27.8</td><td>31.4</td><td>15.8</td><td>35.0</td></tr>
           </tbody>
         </table>
       </div>
@@ -204,7 +204,7 @@
     <section>
       <h2>視覺化分析圖表（點擊圖片可放大檢視）</h2>
       <div class="charts-grid">
-        <article class='card'><h3>三縣市移動速度分布（P50 / P90 / P95）</h3><p class='desc'>比較臺北市、新竹市、新竹縣有效移動樣本（3–110 km/h）的速度分布與分位數。</p><a href='speed_distribution.png' target='_blank' rel='noopener'><img src='speed_distribution.png' alt='三縣市移動速度分布（P50 / P90 / P95）' loading='lazy'></a></article><article class='card'><h3>24 小時尖離峰速度趨勢</h3><p class='desc'>觀察全天 00–23 時均速與 P90 變化，黃色底色標示早晚尖峰時段（07–09、17–19）。</p><a href='speed_hourly_trend.png' target='_blank' rel='noopener'><img src='speed_hourly_trend.png' alt='24 小時尖離峰速度趨勢' loading='lazy'></a></article><article class='card'><h3>紅燈停等體質（走停比）</h3><p class='desc'>區分「真的在塞車龜速」與「停等紅燈／進站時間比例過高（&lt; 3 km/h）」。</p><a href='stopped_ratio.png' target='_blank' rel='noopener'><img src='stopped_ratio.png' alt='紅燈停等體質（走停比）' loading='lazy'></a></article><article class='card'><h3>路線「速度 × 穩定度」四象限</h3><p class='desc'>橫軸為移動均速，縱軸為 P90−P50 離散度，拆解又快又穩、快但浮動、慢但穩定、又慢又塞。</p><a href='route_stability_quadrant.png' target='_blank' rel='noopener'><img src='route_stability_quadrant.png' alt='路線「速度 × 穩定度」四象限' loading='lazy'></a></article><article class='card'><h3>尖峰受傷指數排行</h3><p class='desc'>計算 (離峰均速 − 尖峰均速) ÷ 離峰均速，找出最怕上下班與最抗塞的路線。</p><a href='peak_penalty.png' target='_blank' rel='noopener'><img src='peak_penalty.png' alt='尖峰受傷指數排行' loading='lazy'></a></article><article class='card'><h3>方位角潮汐塞車比較</h3><p class='desc'>利用車機方位角拆解北、東、南、西四向在早晚尖峰與離峰的速度落差。</p><a href='tidal_azimuth.png' target='_blank' rel='noopener'><img src='tidal_azimuth.png' alt='方位角潮汐塞車比較' loading='lazy'></a></article><article class='card'><h3>公車連發／脫班風險</h3><p class='desc'>偵測同一輪、同路線、同方向相距 ≤ 400 公尺的車對比率。</p><a href='bus_bunching.png' target='_blank' rel='noopener'><img src='bus_bunching.png' alt='公車連發／脫班風險' loading='lazy'></a></article><article class='card'><h3>站距密度 vs 車速／停等占比</h3><p class='desc'>結合 TDX StopOfRoute 501 條路線靜態站距，檢驗站距是否拖慢公車速度。</p><a href='stop_spacing_vs_speed.png' target='_blank' rel='noopener'><img src='stop_spacing_vs_speed.png' alt='站距密度 vs 車速／停等占比' loading='lazy'></a></article><article class='card'><h3>降雨量 vs 公車速度（Open-Meteo）</h3><p class='desc'>對照無雨、小雨與中大雨時段的三地公車移動均速差異。</p><a href='weather_vs_speed.png' target='_blank' rel='noopener'><img src='weather_vs_speed.png' alt='降雨量 vs 公車速度（Open-Meteo）' loading='lazy'></a></article>
+        <article class='card'><h3>一般平面 vs 快速／通勤／高速傾向 速度對照</h3><p class='desc'>依路線名稱、高速紀錄（≥60 km/h）與站距（≥900m）自動拆層，避免高速路線拉高平面公車指標。</p><a href='speed_by_route_class.png' target='_blank' rel='noopener'><img src='speed_by_route_class.png' alt='一般平面 vs 快速／通勤／高速傾向 速度對照' loading='lazy'></a></article><article class='card'><h3>三縣市移動速度分布（P50 / P90 / P95）</h3><p class='desc'>比較臺北市、新竹市、新竹縣有效移動樣本（3–110 km/h）的速度分布與分位數。</p><a href='speed_distribution.png' target='_blank' rel='noopener'><img src='speed_distribution.png' alt='三縣市移動速度分布（P50 / P90 / P95）' loading='lazy'></a></article><article class='card'><h3>24 小時尖離峰速度趨勢</h3><p class='desc'>觀察全天 00–23 時均速與 P90 變化，黃色底色標示早晚尖峰時段（07–09、17–19）。</p><a href='speed_hourly_trend.png' target='_blank' rel='noopener'><img src='speed_hourly_trend.png' alt='24 小時尖離峰速度趨勢' loading='lazy'></a></article><article class='card'><h3>紅燈停等體質（走停比）</h3><p class='desc'>區分「真的在塞車龜速」與「停等紅燈／進站時間比例過高（&lt; 3 km/h）」。</p><a href='stopped_ratio.png' target='_blank' rel='noopener'><img src='stopped_ratio.png' alt='紅燈停等體質（走停比）' loading='lazy'></a></article><article class='card'><h3>路線「速度 × 穩定度」四象限</h3><p class='desc'>橫軸為移動均速，縱軸為 P90−P50 離散度，拆解又快又穩、快但浮動、慢但穩定、又慢又塞。</p><a href='route_stability_quadrant.png' target='_blank' rel='noopener'><img src='route_stability_quadrant.png' alt='路線「速度 × 穩定度」四象限' loading='lazy'></a></article><article class='card'><h3>尖峰受傷指數排行</h3><p class='desc'>計算 (離峰均速 − 尖峰均速) ÷ 離峰均速，找出最怕上下班與最抗塞的路線。</p><a href='peak_penalty.png' target='_blank' rel='noopener'><img src='peak_penalty.png' alt='尖峰受傷指數排行' loading='lazy'></a></article><article class='card'><h3>方位角潮汐塞車比較</h3><p class='desc'>利用車機方位角拆解北、東、南、西四向在早晚尖峰與離峰的速度落差。</p><a href='tidal_azimuth.png' target='_blank' rel='noopener'><img src='tidal_azimuth.png' alt='方位角潮汐塞車比較' loading='lazy'></a></article><article class='card'><h3>公車連發／脫班風險</h3><p class='desc'>偵測同一輪、同路線、同方向相距 ≤ 400 公尺的車對比率。</p><a href='bus_bunching.png' target='_blank' rel='noopener'><img src='bus_bunching.png' alt='公車連發／脫班風險' loading='lazy'></a></article><article class='card'><h3>站距密度 vs 車速／停等占比</h3><p class='desc'>結合 TDX StopOfRoute 501 條路線靜態站距，檢驗站距是否拖慢公車速度。</p><a href='stop_spacing_vs_speed.png' target='_blank' rel='noopener'><img src='stop_spacing_vs_speed.png' alt='站距密度 vs 車速／停等占比' loading='lazy'></a></article><article class='card'><h3>降雨量 vs 公車速度（Open-Meteo）</h3><p class='desc'>對照無雨、小雨與中大雨時段的三地公車移動均速差異。</p><a href='weather_vs_speed.png' target='_blank' rel='noopener'><img src='weather_vs_speed.png' alt='降雨量 vs 公車速度（Open-Meteo）' loading='lazy'></a></article>
       </div>
     </section>
 
@@ -212,6 +212,8 @@
       <h2>下載摘要資料與報告</h2>
       <div class="pills">
         <a class='pill' href='summary_by_city.csv' target='_blank' rel='noopener'>三縣市總表</a>
+<a class='pill' href='summary_by_city_and_class.csv' target='_blank' rel='noopener'>平面 vs 快速分層</a>
+<a class='pill' href='route_class_map.csv' target='_blank' rel='noopener'>路線自動分類清單</a>
 <a class='pill' href='summary_by_hour.csv' target='_blank' rel='noopener'>24 小時趨勢</a>
 <a class='pill' href='top_routes.csv' target='_blank' rel='noopener'>最速路線 Top 10</a>
 <a class='pill' href='route_quadrant.csv' target='_blank' rel='noopener'>四象限穩定度</a>

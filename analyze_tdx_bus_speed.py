@@ -441,6 +441,138 @@ def build_summaries(
     return city_df, hour_df, top_routes_df, route_quad_df, penalty_df, tidal_df, grid_df
 
 
+EXPRESS_KEYWORDS = ("快捷", "快速", "通勤", "專車", "跳蛙", "快線", "直達", "高鐵")
+
+
+def classify_routes(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """依路線名稱、速度分布與平均站距，將市區公車自動拆分為：
+    - 一般平面市區公車
+    - 快速／通勤／高速傾向
+    """
+    spacing_map: dict[tuple[str, str], float] = {}
+    if STOP_SPACING_CSV.is_file():
+        try:
+            sdf = pd.read_csv(STOP_SPACING_CSV, encoding="utf-8-sig")
+            for r in sdf.itertuples(index=False):
+                spacing_map[(str(r.city_code), str(r.route_zh))] = float(r.avg_stop_spacing_m)
+        except Exception:
+            pass
+
+    route_rows = []
+    for (code, route_zh), grp in df.groupby(["city_code", "route_zh"]):
+        rname = str(route_zh).strip()
+        if not rname:
+            continue
+        moving = grp[grp["is_moving"]]["speed"]
+        max_spd = float(moving.max()) if not moving.empty else 0.0
+        p95_spd = float(moving.quantile(0.95)) if len(moving) >= 10 else 0.0
+        avg_gap = spacing_map.get((str(code), rname), math.nan)
+
+        reasons = []
+        if any(kw in rname for kw in EXPRESS_KEYWORDS):
+            reasons.append("路線名稱")
+        if max_spd >= 60.0 or p95_spd >= 55.0:
+            reasons.append("高速紀錄≥60")
+        if not math.isnan(avg_gap) and avg_gap >= 900.0:
+            reasons.append("平均站距≥900m")
+
+        route_class = "快速／通勤／高速傾向" if reasons else "一般平面市區公車"
+        route_rows.append({
+            "city_code": str(code),
+            "city_name": CITY_LABELS.get(str(code), str(code)),
+            "route_zh": rname,
+            "route_class": route_class,
+            "reason": "、".join(reasons) if reasons else "平面一般路線",
+            "max_speed": round(max_spd, 1),
+            "avg_stop_spacing_m": round(avg_gap, 1) if not math.isnan(avg_gap) else np.nan,
+        })
+
+    route_class_df = pd.DataFrame(route_rows)
+    if route_class_df.empty:
+        df = df.copy()
+        df["route_class"] = "一般平面市區公車"
+        return df, route_class_df
+
+    df = df.merge(
+        route_class_df[["city_code", "route_zh", "route_class"]],
+        on=["city_code", "route_zh"],
+        how="left",
+    )
+    df["route_class"] = df["route_class"].fillna("一般平面市區公車")
+    route_class_df = route_class_df.sort_values(
+        ["city_code", "route_class", "max_speed"], ascending=[True, False, False]
+    ).reset_index(drop=True)
+    return df, route_class_df
+
+
+def build_city_class_summary(df: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for code in CITY_ORDER:
+        sub_c = df[df["city_code"] == code]
+        for rclass in ["一般平面市區公車", "快速／通勤／高速傾向"]:
+            sub = sub_c[sub_c["route_class"] == rclass]
+            if sub.empty:
+                continue
+            m = speed_metrics(sub)
+            m["city_code"] = code
+            m["city_name"] = CITY_LABELS[code]
+            m["route_class"] = rclass
+            rows.append(m)
+    res = pd.DataFrame(rows)
+    if not res.empty:
+        res = res[
+            [
+                "city_code",
+                "city_name",
+                "route_class",
+                "total_duty_records",
+                "moving_records",
+                "stopped_ratio_pct",
+                "mean_speed",
+                "p50",
+                "p90",
+                "p95",
+                "max_speed",
+            ]
+        ]
+    return res
+
+
+def plot_speed_by_route_class(class_df: pd.DataFrame, out_path: Path) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.2), sharey=False)
+    classes = ["一般平面市區公車", "快速／通勤／高速傾向"]
+    class_colors = {"一般平面市區公車": "#3b82f6", "快速／通勤／高速傾向": "#f97316"}
+    x = np.arange(len(CITY_ORDER))
+    width = 0.34
+
+    for ax, (col, title) in zip(axes, [
+        ("mean_speed", "移動平均時速 (km/h)"),
+        ("p90", "移動 P90 時速 (km/h)"),
+    ]):
+        for i, rc in enumerate(classes):
+            sub = class_df[class_df["route_class"] == rc].set_index("city_code") if not class_df.empty else pd.DataFrame()
+            vals = [
+                float(sub.loc[c, col]) if (not sub.empty and c in sub.index and pd.notna(sub.loc[c, col])) else 0.0
+                for c in CITY_ORDER
+            ]
+            offset = (i - 0.5) * width
+            bars = ax.bar(x + offset, vals, width=width * 0.92, color=class_colors[rc], alpha=0.86, label=rc)
+            for bar, v in zip(bars, vals):
+                if v > 0:
+                    ax.text(bar.get_x() + bar.get_width() / 2, v + 0.5, f"{v:.1f}", ha="center", fontsize=9)
+        ax.set_xticks(x)
+        ax.set_xticklabels([CITY_LABELS[c] for c in CITY_ORDER], fontsize=11)
+        ax.set_ylabel("時速 (km/h)")
+        ax.set_title(title, fontsize=13, fontweight="bold")
+        ax.grid(axis="y", alpha=0.25)
+        ax.legend(frameon=True, fontsize=9)
+
+    fig.suptitle("「一般平面市區公車」vs「快速／通勤／高速傾向」速度拆解比較", fontsize=15, fontweight="bold", y=1.02)
+    plt.tight_layout()
+    fig.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+
+
 def plot_speed_distribution(df: pd.DataFrame, out_path: Path) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.2), sharey=False)
     for ax, code in zip(axes, CITY_ORDER):
@@ -1057,6 +1189,8 @@ def write_markdown_report(
     bunch_df: pd.DataFrame,
     spacing_df: pd.DataFrame,
     weather_df: pd.DataFrame,
+    class_summary_df: pd.DataFrame,
+    route_class_df: pd.DataFrame,
     out_path: Path,
 ) -> None:
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -1245,8 +1379,34 @@ def write_markdown_report(
     lines.append("")
 
     lines.extend([
-        "## 11. 視覺化產出檔案清單",
+        "## 11. 路線分層：一般平面市區公車 vs 快速／通勤／高速傾向",
         "",
+        "> 依路線名稱關鍵字（快捷／快速／通勤／專車／跳蛙／快線／直達／高鐵）、高速紀錄（`max >= 60` 或 `P95 >= 55 km/h`）或平均站距（`>= 900m`）自動拆層，避免會上高架／國道的路線扭曲一般平面公車指標。",
+        "",
+    ])
+    if class_summary_df.empty:
+        lines.append("> 尚無足夠分層樣本。")
+    else:
+        lines.extend([
+            "| 縣市 | 路線分層 | 營運筆數 | 有效移動 | 停等占比 | 移動均速 | P50 | P90 | P95 | 極速 |",
+            "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ])
+        for r in class_summary_df.itertuples(index=False):
+            lines.append(
+                f"| {r.city_name} | {r.route_class} | {r.total_duty_records:,} | {r.moving_records:,} | "
+                f"{r.stopped_ratio_pct:.1f}% | {r.mean_speed} | {r.p50} | {r.p90} | {r.p95} | {r.max_speed} |"
+            )
+    if not route_class_df.empty:
+        n_exp = int((route_class_df["route_class"] == "快速／通勤／高速傾向").sum())
+        n_std = int((route_class_df["route_class"] == "一般平面市區公車").sum())
+        lines.append("")
+        lines.append(f"- 路線自動分類結果：一般平面 `{n_std}` 條、快速／通勤／高速傾向 `{n_exp}` 條（完整清單見 `route_class_map.csv`）。")
+    lines.append("")
+
+    lines.extend([
+        "## 12. 視覺化產出檔案清單",
+        "",
+        "- `speed_by_route_class.png`：一般平面市區公車 vs 快速／通勤／高速傾向 速度對照",
         "- `speed_distribution.png`：三縣市移動速度分布與 P50 / P90 / P95",
         "- `speed_hourly_trend.png`：24 小時尖離峰均速與 P90 趨勢",
         "- `stopped_ratio.png`：紅燈停等體質（走停比）",
@@ -1273,12 +1433,16 @@ def main() -> int:
     print(f"使用字型：{font_name}")
 
     df, stats = load_and_clean(RAW_CSV)
+    df, route_class_df = classify_routes(df)
+    class_summary_df = build_city_class_summary(df)
     city_df, hour_df, top_routes_df, route_quad_df, penalty_df, tidal_df, grid_df = build_summaries(df)
     bunch_df = compute_bus_bunching(df)
     spacing_df = compute_stop_spacing_analysis(route_quad_df)
     weather_df = compute_weather_analysis(df)
 
     city_df.to_csv(OUTPUT_DIR / "summary_by_city.csv", index=False, encoding="utf-8-sig")
+    class_summary_df.to_csv(OUTPUT_DIR / "summary_by_city_and_class.csv", index=False, encoding="utf-8-sig")
+    route_class_df.to_csv(OUTPUT_DIR / "route_class_map.csv", index=False, encoding="utf-8-sig")
     hour_df.to_csv(OUTPUT_DIR / "summary_by_hour.csv", index=False, encoding="utf-8-sig")
     top_routes_df.to_csv(OUTPUT_DIR / "top_routes.csv", index=False, encoding="utf-8-sig")
     route_quad_df.to_csv(OUTPUT_DIR / "route_quadrant.csv", index=False, encoding="utf-8-sig")
@@ -1289,6 +1453,7 @@ def main() -> int:
     spacing_df.to_csv(OUTPUT_DIR / "stop_spacing_vs_speed.csv", index=False, encoding="utf-8-sig")
     weather_df.to_csv(OUTPUT_DIR / "weather_vs_speed.csv", index=False, encoding="utf-8-sig")
 
+    plot_speed_by_route_class(class_summary_df, OUTPUT_DIR / "speed_by_route_class.png")
     plot_speed_distribution(df, OUTPUT_DIR / "speed_distribution.png")
     plot_hourly_trend(hour_df, OUTPUT_DIR / "speed_hourly_trend.png")
     plot_stopped_ratio(city_df, OUTPUT_DIR / "stopped_ratio.png")
@@ -1301,7 +1466,7 @@ def main() -> int:
     build_speed_map(df, grid_df, OUTPUT_DIR / "speed_map.html")
     write_markdown_report(
         df, stats, city_df, top_routes_df, route_quad_df, penalty_df, tidal_df, grid_df,
-        bunch_df, spacing_df, weather_df,
+        bunch_df, spacing_df, weather_df, class_summary_df, route_class_df,
         OUTPUT_DIR / "speed_report.md",
     )
 
