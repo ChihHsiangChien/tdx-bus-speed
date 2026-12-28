@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDX 公車車速比較儀表板｜臺北市・新竹市・新竹縣</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 28px 20px;
+    }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    main { padding: 24px 0 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 0.85rem; color: var(--muted); }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin: 4px 0; }
+    .kpi-value .unit { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    section { margin-bottom: 28px; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; }
+    tr:last-child td { border-bottom: none; }
+    .map-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .map-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .card .desc { margin: 0 0 10px; font-size: 0.86rem; color: var(--muted); }
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #f1f5f9;
+      display: block;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    @media (max-width: 600px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .map-frame { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>TDX 公車車速比較儀表板</h1>
+      <p>臺北市・新竹市・新竹縣｜不對稱排程取樣 + 站距 / 降雨 / 連發 / 熱區綜合分析｜更新時間：2026-12-28 18:45:29 (UTC+8)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class='kpi-card'><div class='kpi-label'>累計去重營運筆數</div><div class='kpi-value'>3,768</div><div class='kpi-sub'>僅納入 duty_status == 1</div></div>
+<div class='kpi-card'><div class='kpi-label'>有效移動樣本數</div><div class='kpi-value'>1,995</div><div class='kpi-sub'>3–110 km/h</div></div>
+<div class='kpi-card'><div class='kpi-label'>臺北市 均速</div><div class='kpi-value'>22.25 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 39.0 · 停等 47.0%</div></div>
+<div class='kpi-card'><div class='kpi-label'>新竹市 均速</div><div class='kpi-value'>25.7 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 43.7 · 停等 54.5%</div></div>
+<div class='kpi-card'><div class='kpi-label'>新竹縣 均速</div><div class='kpi-value'>16.0 <span class='unit'>km/h</span></div><div class='kpi-sub'>P90 28.7 · 停等 50.0%</div></div>
+    </section>
+
+    <section>
+      <h2>三地整體車速總覽</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>縣市</th>
+              <th>去重營運筆數</th>
+              <th>有效移動筆數</th>
+              <th>停等占比</th>
+              <th>移動均速</th>
+              <th>P50</th>
+              <th>P90</th>
+              <th>P95</th>
+              <th>離散度</th>
+              <th>極速</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>臺北市</strong></td><td>3,738</td><td>1,981</td><td>47.0%</td><td>22.25 km/h</td><td>22.0</td><td>39.0</td><td>42.0</td><td>17.0</td><td>86.0</td></tr>
+<tr><td><strong>新竹市</strong></td><td>22</td><td>10</td><td>54.5%</td><td>25.7 km/h</td><td>25.5</td><td>43.7</td><td>51.35</td><td>18.2</td><td>59.0</td></tr>
+<tr><td><strong>新竹縣</strong></td><td>8</td><td>4</td><td>50.0%</td><td>16.0 km/h</td><td>12.5</td><td>28.7</td><td>31.85</td><td>16.2</td><td>35.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>互動式車速地圖與卡關熱區（~400m 網格）</h2>
+      <div class="map-actions">
+        <span>可於右上角圖層選單切換各縣市即時速度點位與 ~400m 卡關熱區網格，滑鼠懸停查看詳情。</span>
+        <a class="btn" href="speed_map.html" target="_blank" rel="noopener">開啟全螢幕地圖</a>
+      </div>
+      <iframe class="map-frame" src="speed_map.html" title="TDX 公車即時車速互動地圖" loading="lazy"></iframe>
+    </section>
+
+    <section>
+      <h2>視覺化分析圖表（點擊圖片可放大檢視）</h2>
+      <div class="charts-grid">
+        <article class='card'><h3>三縣市移動速度分布（P50 / P90 / P95）</h3><p class='desc'>比較臺北市、新竹市、新竹縣有效移動樣本（3–110 km/h）的速度分布與分位數。</p><a href='speed_distribution.png' target='_blank' rel='noopener'><img src='speed_distribution.png' alt='三縣市移動速度分布（P50 / P90 / P95）' loading='lazy'></a></article><article class='card'><h3>24 小時尖離峰速度趨勢</h3><p class='desc'>觀察全天 00–23 時均速與 P90 變化，黃色底色標示早晚尖峰時段（07–09、17–19）。</p><a href='speed_hourly_trend.png' target='_blank' rel='noopener'><img src='speed_hourly_trend.png' alt='24 小時尖離峰速度趨勢' loading='lazy'></a></article><article class='card'><h3>紅燈停等體質（走停比）</h3><p class='desc'>區分「真的在塞車龜速」與「停等紅燈／進站時間比例過高（&lt; 3 km/h）」。</p><a href='stopped_ratio.png' target='_blank' rel='noopener'><img src='stopped_ratio.png' alt='紅燈停等體質（走停比）' loading='lazy'></a></article><article class='card'><h3>路線「速度 × 穩定度」四象限</h3><p class='desc'>橫軸為移動均速，縱軸為 P90−P50 離散度，拆解又快又穩、快但浮動、慢但穩定、又慢又塞。</p><a href='route_stability_quadrant.png' target='_blank' rel='noopener'><img src='route_stability_quadrant.png' alt='路線「速度 × 穩定度」四象限' loading='lazy'></a></article><article class='card'><h3>尖峰受傷指數排行</h3><p class='desc'>計算 (離峰均速 − 尖峰均速) ÷ 離峰均速，找出最怕上下班與最抗塞的路線。</p><a href='peak_penalty.png' target='_blank' rel='noopener'><img src='peak_penalty.png' alt='尖峰受傷指數排行' loading='lazy'></a></article><article class='card'><h3>方位角潮汐塞車比較</h3><p class='desc'>利用車機方位角拆解北、東、南、西四向在早晚尖峰與離峰的速度落差。</p><a href='tidal_azimuth.png' target='_blank' rel='noopener'><img src='tidal_azimuth.png' alt='方位角潮汐塞車比較' loading='lazy'></a></article><article class='card'><h3>公車連發／脫班風險</h3><p class='desc'>偵測同一輪、同路線、同方向相距 ≤ 400 公尺的車對比率。</p><a href='bus_bunching.png' target='_blank' rel='noopener'><img src='bus_bunching.png' alt='公車連發／脫班風險' loading='lazy'></a></article><article class='card'><h3>站距密度 vs 車速／停等占比</h3><p class='desc'>結合 TDX StopOfRoute 501 條路線靜態站距，檢驗站距是否拖慢公車速度。</p><a href='stop_spacing_vs_speed.png' target='_blank' rel='noopener'><img src='stop_spacing_vs_speed.png' alt='站距密度 vs 車速／停等占比' loading='lazy'></a></article><article class='card'><h3>降雨量 vs 公車速度（Open-Meteo）</h3><p class='desc'>對照無雨、小雨與中大雨時段的三地公車移動均速差異。</p><a href='weather_vs_speed.png' target='_blank' rel='noopener'><img src='weather_vs_speed.png' alt='降雨量 vs 公車速度（Open-Meteo）' loading='lazy'></a></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>下載摘要資料與報告</h2>
+      <div class="pills">
+        <a class='pill' href='summary_by_city.csv' target='_blank' rel='noopener'>三縣市總表</a>
+<a class='pill' href='summary_by_hour.csv' target='_blank' rel='noopener'>24 小時趨勢</a>
+<a class='pill' href='top_routes.csv' target='_blank' rel='noopener'>最速路線 Top 10</a>
+<a class='pill' href='route_quadrant.csv' target='_blank' rel='noopener'>四象限穩定度</a>
+<a class='pill' href='peak_penalty_routes.csv' target='_blank' rel='noopener'>尖峰受傷指數</a>
+<a class='pill' href='tidal_azimuth.csv' target='_blank' rel='noopener'>方位角潮汐</a>
+<a class='pill' href='bottleneck_grids.csv' target='_blank' rel='noopener'>卡關熱區網格</a>
+<a class='pill' href='bus_bunching.csv' target='_blank' rel='noopener'>連發／脫班</a>
+<a class='pill' href='stop_spacing_vs_speed.csv' target='_blank' rel='noopener'>站距 vs 車速</a>
+<a class='pill' href='weather_vs_speed.csv' target='_blank' rel='noopener'>降雨量 vs 車速</a>
+<a class='pill' href='speed_report.md' target='_blank' rel='noopener'>Markdown 總報告</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    資料來源：TDX 運輸資料流通服務平台（公車 A1 即時動態、StopOfRoute 靜態站距）、Open-Meteo 小時降雨量。<br>
+    本頁面僅發布聚合統計與匿名化視覺化結果，不含任何 API 金鑰或原始日誌。
+  </footer>
+</body>
+</html>
