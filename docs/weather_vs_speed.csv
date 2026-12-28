@@ -1,4 +1,4 @@
 ﻿city_code,city_name,rain_level,total_duty_records,moving_records,stopped_ratio_pct,mean_speed,p50,p90
-Taipei,臺北市,無雨 (≤0.1mm),3738,1981,47.0,22.25,22.0,39.0
-Hsinchu,新竹市,無雨 (≤0.1mm),42,20,52.38,29.6,29.5,50.5
-HsinchuCounty,新竹縣,無雨 (≤0.1mm),16,7,56.25,14.86,12.0,27.8
+Taipei,臺北市,無雨 (≤0.1mm),10108,5605,44.55,23.6,24.0,40.0
+Hsinchu,新竹市,無雨 (≤0.1mm),176,83,52.84,24.87,26.0,45.2
+HsinchuCounty,新竹縣,無雨 (≤0.1mm),49,26,46.94,25.5,21.5,51.0
