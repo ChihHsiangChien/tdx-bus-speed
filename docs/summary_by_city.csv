@@ -1,4 +1,4 @@
 ﻿city_code,city_name,total_duty_records,moving_records,moving_ratio_pct,stopped_ratio_pct,mean_speed,p50,p90,p95,spread_p90_p50,max_speed
 Taipei,臺北市,168807,93573,55.43,44.57,23.94,24.0,40.0,44.0,16.0,106.0
-Hsinchu,新竹市,3955,2062,52.14,47.86,23.96,23.0,42.0,46.0,19.0,71.0
-HsinchuCounty,新竹縣,1596,795,49.81,50.19,28.12,29.0,48.0,52.0,19.0,67.0
+Hsinchu,新竹市,3972,2071,52.14,47.86,23.98,23.0,42.0,46.0,19.0,71.0
+HsinchuCounty,新竹縣,1601,797,49.78,50.22,28.16,29.0,48.0,52.0,19.0,67.0

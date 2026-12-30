@@ -471,8 +471,8 @@ def classify_routes(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         reasons = []
         if any(kw in rname for kw in EXPRESS_KEYWORDS):
             reasons.append("路線名稱")
-        if max_spd >= 60.0 or p95_spd >= 55.0:
-            reasons.append("高速紀錄≥60")
+        if p95_spd >= 55.0:
+            reasons.append("持續高速P95≥55")
         if not math.isnan(avg_gap) and avg_gap >= 900.0:
             reasons.append("平均站距≥900m")
 
@@ -1381,7 +1381,7 @@ def write_markdown_report(
     lines.extend([
         "## 11. 路線分層：一般平面市區公車 vs 快速／通勤／高速傾向",
         "",
-        "> 依路線名稱關鍵字（快捷／快速／通勤／專車／跳蛙／快線／直達／高鐵）、高速紀錄（`max >= 60` 或 `P95 >= 55 km/h`）或平均站距（`>= 900m`）自動拆層，避免會上高架／國道的路線扭曲一般平面公車指標。",
+        "> 依路線名稱關鍵字（快捷／快速／通勤／專車／跳蛙／快線／直達／高鐵）、持續高速紀錄（`P95 >= 55 km/h`，樣本 ≥ 10）或平均站距（`>= 900m`）自動拆層，避免單筆極值誤判或會上高架／國道的路線扭曲平面公車指標。",
         "",
     ])
     if class_summary_df.empty:

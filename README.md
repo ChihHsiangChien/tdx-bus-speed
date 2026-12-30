@@ -2,6 +2,7 @@
 
 透過 **TDX 基礎服務 API** 定期收集臺北市、新竹市、新竹縣的即時公車動態（A1），並結合 **TDX 靜態站距（StopOfRoute）** 與 **Open-Meteo 小時降雨量**，分析三地公車車速、停等體質、尖離峰掉速、潮汐效應、連發脫班與卡關熱區。
 
+- **故事化專題報告（網頁版）**：<https://chihhsiangchien.github.io/tdx-bus-speed/story.html>（Markdown 原稿：[STORY_REPORT.md](./STORY_REPORT.md)）
 - **線上視覺化儀表板（GitHub Pages）**：<https://chihhsiangchien.github.io/tdx-bus-speed/>
 - **互動式地圖**：<https://chihhsiangchien.github.io/tdx-bus-speed/speed_map.html>
 - **工作日誌**：[WORKLOG.md](./WORKLOG.md)

@@ -312,6 +312,7 @@ def build_pages() -> None:
     <div class="container">
       <h1>TDX 公車車速比較儀表板</h1>
       <p>臺北市・新竹市・新竹縣｜不對稱排程取樣 + 站距 / 降雨 / 連發 / 熱區綜合分析｜更新時間：{html.escape(updated_at)} (UTC+8)</p>
+      <p style="margin-top:10px;"><a class="btn" href="story.html" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);">閱讀故事化專題報告 →</a></p>
     </div>
   </header>
 
