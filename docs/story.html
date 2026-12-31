@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>23 萬筆公車座標告訴我們的事｜TDX 公車車速比較專題報告</title>
+  <title>35 萬筆公車座標告訴我們的事｜TDX 公車車速比較專題報告</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -193,12 +193,12 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="kicker">TDX 開放資料實測專題｜臺北・新竹市・新竹縣</div>
-      <h1>23 萬筆公車座標告訴我們的事：<br>臺北市跟新竹市「開起來一樣快」，但一下雨就見真章</h1>
-      <p class="lead">從一份免費額度的規格書開始，經過不對稱取樣改造、抓出飆上國道的市區公車，連續 49 小時零錯誤實測後，我們看見了五個反直覺的城市交通真相。</p>
+      <h1>35 萬筆公車座標告訴我們的事：<br>臺北市跟新竹市均速只差 0.01 km/h，但一下雨就見真章</h1>
+      <p class="lead">從一份免費額度的規格書開始，經過不對稱取樣改造、抓出飆上國道的市區公車，連續 85 小時零錯誤實測後，我們看見了五個反直覺的城市交通真相。</p>
       <div class="hero-meta">
-        <span>資料時間：2026-12-28 18:24 ~ 12-30 19:50</span>
-        <span>樣本：229,765+ 原始筆數</span>
-        <span>有效移動：96,441 筆</span>
+        <span>資料時間：2026-12-28 18:24 ~ 2027-01-01 07:22</span>
+        <span>樣本：358,762 原始筆數</span>
+        <span>有效移動：150,066 筆</span>
       </div>
     </div>
   </header>
@@ -216,10 +216,10 @@
 
   <article>
     <div class="stat-strip">
-      <div class="stat"><div class="num">229,765+</div><div class="lbl">原始公車動態紀錄</div></div>
-      <div class="stat"><div class="num">49 小時</div><div class="lbl">連續零錯誤收集</div></div>
-      <div class="stat"><div class="num">0.04</div><div class="lbl">臺北與新竹市均速差 (km/h)</div></div>
-      <div class="stat"><div class="num">-13.2%</div><div class="lbl">新竹市中大雨掉速幅度</div></div>
+      <div class="stat"><div class="num">358,762</div><div class="lbl">原始公車動態紀錄</div></div>
+      <div class="stat"><div class="num">85 小時</div><div class="lbl">連續零錯誤收集</div></div>
+      <div class="stat"><div class="num">0.01</div><div class="lbl">臺北與新竹市均速差 (km/h)</div></div>
+      <div class="stat"><div class="num">-13.8%</div><div class="lbl">新竹市中大雨掉速幅度</div></div>
     </div>
 
     <h2>序章：一切從一份規格書與一個「不划算」的實測開始</h2>
@@ -236,7 +236,7 @@
       </tbody>
     </table>
     <div class="callout">
-      如果三地用同一頻率抓，我們等於把 <strong>94% 的免費額度</strong>拿去重複下載樣本早就過剩的臺北市。於是我們改成<strong>不對稱排程</strong>：<strong>新竹每 5 分鐘抓 1 次、臺北每 20 分鐘抓 1 次</strong>，並交給系統 <code>crontab</code> + <code>flock</code> 執行。結果連續跑了 49 小時，零 <code>401</code> / <code>429</code> 錯誤，流量只用掉約 <strong>78.7 MB（≈ 0.52 點）</strong>！
+      如果三地用同一頻率抓，我們等於把 <strong>94% 的免費額度</strong>拿去重複下載樣本早就過剩的臺北市。於是我們改成<strong>不對稱排程</strong>：<strong>新竹每 5 分鐘抓 1 次、臺北每 20 分鐘抓 1 次</strong>，並交給系統 <code>crontab</code> + <code>flock</code> 執行。結果連續跑了 85 小時（3.5 天），零 <code>401</code> / <code>429</code> 錯誤，流量只用掉約 <strong>122.9 MB（≈ 0.82 點）</strong>！
     </div>
 
     <h2>第一章：我們以為只有市區公車，卻抓到飆出 106 km/h 的車</h2>
@@ -245,38 +245,38 @@
     <p>於是我們替路線加上自動拆層規則：依路線名稱關鍵字、平均站距（<code>≥ 900m</code>）與<strong>持續高速（<code>P95 ≥ 55 km/h</code>）</strong>把市區公車拆成兩群（避開早期用單筆 <code>max ≥ 60</code> 誤判新竹市全部路線的問題）。</p>
     <figure>
       <img src="speed_by_route_class.png" alt="一般平面市區公車 vs 快速／通勤／高速傾向 速度對照">
-      <figcaption>拆層後，臺北市一般平面公車 P95 落在 43.0 km/h，快速／通勤傾向則達 62.0 km/h。</figcaption>
+      <figcaption>拆層後，臺北市一般平面公車 P95 落在 44.0 km/h，快速／通勤傾向則達 62.0 km/h。</figcaption>
     </figure>
 
-    <h2>第二章：臺北市跟新竹市，開起來竟然一模一樣快</h2>
-    <p>累積近 10 萬筆有效移動樣本後，一個驚人的對稱出現了：</p>
+    <h2>第二章：臺北市跟新竹市，均速只差 0.01 km/h</h2>
+    <p>累積 <strong>150,066 筆</strong>有效移動樣本後，一個驚人的對稱依然穩如泰山：</p>
     <table>
       <thead>
         <tr><th>縣市</th><th>有效移動樣本</th><th>停等占比</th><th>移動均速</th><th>P90</th><th>尖峰掉速</th></tr>
       </thead>
       <tbody>
-        <tr><td>臺北市</td><td>93,573</td><td>44.6%</td><td><strong>23.94 km/h</strong></td><td>40.0</td><td><strong>-8.6%</strong></td></tr>
-        <tr><td>新竹市</td><td>2,071</td><td>47.9%</td><td><strong>23.98 km/h</strong></td><td>42.0</td><td><strong>-8.6%</strong></td></tr>
-        <tr><td>新竹縣</td><td>797</td><td>50.2%</td><td><strong>28.16 km/h</strong></td><td>48.0</td><td>-0.7%</td></tr>
+        <tr><td>臺北市</td><td>145,474</td><td>44.4%</td><td><strong>24.14 km/h</strong></td><td>41.0</td><td><strong>-7.6%</strong></td></tr>
+        <tr><td>新竹市</td><td>3,240</td><td>48.5%</td><td><strong>24.15 km/h</strong></td><td>42.0</td><td><strong>-8.4%</strong></td></tr>
+        <tr><td>新竹縣</td><td>1,352</td><td>47.8%</td><td><strong>28.00 km/h</strong></td><td>48.0</td><td>-3.6%</td></tr>
       </tbody>
     </table>
-    <p>兩地移動均速只差 <strong>0.04 km/h</strong>，尖峰掉速幅度竟然<strong>同為 -8.6%</strong>！真正的體感差距來自<strong>停等占比</strong>——新竹市比臺北多停了 <strong>3.3 個百分點</strong>，新竹縣更高達 <strong>50.2%</strong>。</p>
+    <p>兩地移動均速只差 <strong>0.01 km/h</strong>！真正的體感差距來自<strong>停等占比</strong>——新竹市比臺北多停了 <strong>4.1 個百分點</strong>，新竹縣也高出 <strong>3.4 個百分點</strong>。</p>
     <figure>
       <img src="stopped_ratio.png" alt="紅燈停等體質走停比">
       <figcaption>三縣市走停比：新竹兩縣市公車停在原地（&lt;3 km/h）的比例都高於臺北市。</figcaption>
     </figure>
-    <p>串接 TDX <code>StopOfRoute</code>（501 條路線靜態站距）後，我們發現<strong>站距 vs 均速只有弱正相關（<code>r = +0.20</code>）</strong>，<strong>站距 vs 停等占比更是幾乎無關（<code>r = +0.05</code>）</strong>。換句話說，停等久的主因是<strong>號誌、停靠動線與路況</strong>，而不是站點太密。</p>
+    <p>串接 TDX <code>StopOfRoute</code>（501 條路線靜態站距）後，我們發現<strong>站距 vs 均速只有弱正相關（<code>r = +0.19</code>）</strong>，<strong>站距 vs 停等占比更是幾乎無關（<code>r = +0.08</code>）</strong>。換句話說，停等久的主因是<strong>號誌、停靠動線與路況</strong>，而不是站點太密。</p>
     <figure>
       <img src="stop_spacing_vs_speed.png" alt="站距密度 vs 均速與停等占比">
-      <figcaption>站距密度與移動均速（r = +0.20）及停等占比（r = +0.05）關係圖。</figcaption>
+      <figcaption>站距密度與移動均速（r = +0.19）及停等占比（r = +0.08）關係圖。</figcaption>
     </figure>
 
     <h2>第三章：一下雨，誰在裸泳？</h2>
-    <p>串接免金鑰的 <strong>Open-Meteo 小時降雨量</strong>後，收集期間正好碰上無雨、小雨與中大雨：</p>
+    <p>串接免金鑰的 <strong>Open-Meteo 小時降雨量</strong>後，收集期間完整紀錄了無雨、小雨與中大雨：</p>
     <div class="callout warn">
-      <strong>臺北市</strong>遇上小雨只掉 <strong>-0.9%</strong>（24.03 → 23.82 km/h）；<br>
-      <strong>新竹縣</strong>遇上小雨掉 <strong>-7.6%</strong>（28.73 → 26.55 km/h）；<br>
-      <strong>新竹市</strong>遇上中大雨直接暴跌 <strong>-13.2%</strong>（24.18 → 20.99 km/h，停等占比衝上 <strong>53.4%</strong>）。
+      <strong>臺北市</strong>遇上小雨只掉 <strong>-0.8%</strong>（24.20 → 24.01 km/h）；<br>
+      <strong>新竹縣</strong>遇上小雨掉 <strong>-5.8%</strong>（28.29 → 26.65 km/h）；<br>
+      <strong>新竹市</strong>遇上中大雨直接暴跌 <strong>-13.8%</strong>（24.35 → 20.99 km/h，停等占比衝上 <strong>53.4%</strong>）。
     </div>
     <figure>
       <img src="weather_vs_speed.png" alt="降雨量對三地公車速度的影響">
@@ -285,7 +285,7 @@
     <p>這反映了城市運具結構差異：臺北市有捷運分流與公車專用道緩衝；高度依賴機車的新竹，一旦下雨大量騎士改開私家車上路，公車就只能跟著整體車流一起被卡死。</p>
 
     <h2>第四章：平均值說謊的地方——尖峰腰斬與公車連發</h2>
-    <p>全城平均掉速 -8.6% 聽起來很溫和，但拆到路線層級，部分路線在尖峰幾乎是直接腰斬：臺北市 <strong><code>622</code></strong>（<strong>-51.1%</strong>）、<strong><code>68</code></strong>（<strong>-42.9%</strong>）、<strong><code>208區</code></strong>（<strong>-39.9%</strong>）。同時，我們也在 <code>內科通勤專車17</code> 偵測到高達 <strong>22.7%</strong> 的同向車對擠在 400 公尺內連發。</p>
+    <p>全城平均掉速 -7.6% 聽起來很溫和，但拆到路線層級，部分路線在尖峰幾乎直接腰斬：臺北市 <strong><code>兒樂2號線</code></strong>（<strong>-52.5%</strong>）、<strong><code>622</code></strong>（<strong>-47.1%</strong>）、<strong><code>68</code></strong>（<strong>-42.1%</strong>）。同時，我們也在 <code>內科通勤專車17</code>（16.9%）與 <code>557</code>（累計 32 次連發車對）偵測到明顯的連發現象。</p>
     <figure>
       <img src="peak_penalty.png" alt="最怕尖峰 vs 最抗塞路線排行">
       <figcaption>最怕尖峰與最抗塞路線的掉速差距，遠比全城平均值劇烈。</figcaption>
@@ -295,8 +295,8 @@
       <figcaption>同路線、同向相距 ≤ 400 公尺之車對連發比率排行。</figcaption>
     </figure>
 
-    <h2>第五章：被誤解的新竹縣——其實它最快，也最常停著</h2>
-    <p>新竹縣以 <strong>28.16 km/h</strong> 奪下三地均速第一（比臺北與新竹市快 +17%），且尖峰掉速只有 <strong>-0.7%</strong>。這是因為它的主力路線屬於跨鄉鎮長距離性格（如 <code>0554</code>、<code>關金線</code>、<code>0555</code>），發車上路就順暢；但超過一半的停等占比（50.2%），也揭示了端點待發與低頻班距才是它真正的結構課題。</p>
+    <h2>第五章：被誤解的新竹縣——其實它最快，尖峰也最穩</h2>
+    <p>新竹縣以 <strong>28.00 km/h</strong> 奪下三地均速第一（比臺北與新竹市快 +16%），且尖峰掉速只有 <strong>-3.6%</strong>。這是因為它的主力路線屬於跨鄉鎮長距離性格（如 <code>0554</code>、<code>關金線</code>、<code>0555</code>），發車上路就順暢；但接近一半的停等占比（47.8%），也揭示了端點待發與低頻班距才是它真正的結構課題。</p>
 
     <h2>尾聲：這次實測留下的三個啟示</h2>
     <ol>
